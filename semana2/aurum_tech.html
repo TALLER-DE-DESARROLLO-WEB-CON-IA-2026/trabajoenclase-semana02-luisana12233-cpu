@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURUM TECH — Tecnología de Élite</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold-100: #f9f0d6;
+    --gold-200: #f0d990;
+    --gold-300: #d4a843;
+    --gold-400: #b8892a;
+    --gold-500: #9a6f18;
+    --dark-900: #080707;
+    --dark-800: #100e0c;
+    --dark-700: #1a1714;
+    --dark-600: #252019;
+    --dark-500: #302a20;
+    --dark-400: #3d3528;
+    --cream: #f5f0e8;
+    --cream-dark: #e8e0d0;
+    --white: #ffffff;
+    --text-muted: #9a8f7e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark-900);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── CURSOR ── */
+  body { cursor: none; }
+  #cursor {
+    width: 8px; height: 8px;
+    background: var(--gold-300);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.1s ease;
+  }
+  #cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(212,168,67,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.25s ease, width 0.2s, height 0.2s;
+  }
+  a:hover ~ #cursor, button:hover ~ #cursor { transform: scale(3); }
+
+  /* ── GRAIN ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(8,7,7,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+    border-bottom: 1px solid rgba(212,168,67,0.1);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--gold-300);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cream); font-weight: 300; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream-dark); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold-300);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-300); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    padding: 0.6rem 1.8rem;
+    border: 1px solid var(--gold-300);
+    color: var(--gold-300); text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 400;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold-300); color: var(--dark-900); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute; right: -2rem; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22vw; font-weight: 700;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(212,168,67,0.07);
+    pointer-events: none; z-index: 0; line-height: 1;
+    user-select: none;
+  }
+  .hero-content { max-width: 700px; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold-300); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 1px; background: var(--gold-300);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    line-height: 1.0; font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--gold-300); }
+  .hero-desc {
+    font-size: 1rem; line-height: 1.9; color: var(--text-muted);
+    max-width: 480px; margin-bottom: 3rem; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-400) 100%);
+    color: var(--dark-900); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 500; transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(212,168,67,0.3); }
+  .btn-secondary {
+    padding: 1rem 2.5rem;
+    border: 1px solid rgba(212,168,67,0.4);
+    color: var(--cream); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 400; transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold-300); color: var(--gold-300); }
+  .hero-stats {
+    position: absolute; right: 4rem; bottom: 4rem;
+    display: flex; gap: 3rem; z-index: 1;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 600; color: var(--gold-300);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.3rem; }
+
+  /* ── SECTION HEADER ── */
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold-300); margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: ''; width: 30px; height: 1px; background: var(--gold-300);
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; color: var(--cream);
+  }
+  h2 em { font-style: italic; color: var(--gold-300); }
+  .section-sub { color: var(--text-muted); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.8; }
+
+  /* ── CATEGORIES (Quick Nav) ── */
+  #categorias { padding: 6rem 4rem; }
+  .cats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px; border: 1px solid rgba(212,168,67,0.15);
+  }
+  .cat-card {
+    padding: 2.5rem 2rem;
+    background: var(--dark-800);
+    text-align: center;
+    text-decoration: none; color: var(--cream);
+    transition: all 0.4s;
+    position: relative; overflow: hidden;
+    cursor: none;
+  }
+  .cat-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(212,168,67,0.05) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .cat-card:hover::before { opacity: 1; }
+  .cat-card:hover { background: var(--dark-700); }
+  .cat-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; color: var(--gold-200);
+    margin-bottom: 0.3rem;
+  }
+  .cat-count { font-size: 0.72rem; letter-spacing: 0.15em; color: var(--text-muted); text-transform: uppercase; }
+
+  /* ── PRODUCTS ── */
+  #productos { padding: 6rem 4rem; background: var(--dark-800); }
+  .filter-bar {
+    display: flex; gap: 0.8rem; justify-content: center;
+    margin-bottom: 3.5rem; flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 0.5rem 1.5rem;
+    border: 1px solid rgba(212,168,67,0.25);
+    background: transparent; color: var(--text-muted);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: none; transition: all 0.3s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    border-color: var(--gold-300); color: var(--gold-300);
+    background: rgba(212,168,67,0.06);
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .product-card {
+    background: var(--dark-900);
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+    cursor: none;
+  }
+  .product-card:hover { background: var(--dark-700); }
+  .product-badge {
+    position: absolute; top: 1.2rem; left: 1.2rem; z-index: 2;
+    padding: 0.3rem 0.8rem;
+    background: var(--gold-300); color: var(--dark-900);
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 600;
+  }
+  .product-img {
+    width: 100%; height: 260px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    background: linear-gradient(135deg, var(--dark-700) 0%, var(--dark-600) 100%);
+    position: relative; overflow: hidden;
+  }
+  .product-img::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to top, var(--dark-900), transparent);
+  }
+  .product-info { padding: 1.5rem; }
+  .product-category {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold-300); margin-bottom: 0.5rem;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; color: var(--cream);
+    margin-bottom: 0.4rem; line-height: 1.2;
+  }
+  .product-material {
+    font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  .product-material strong { color: var(--gold-200); font-weight: 400; }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(212,168,67,0.1);
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600; color: var(--gold-300);
+  }
+  .product-price-old {
+    font-size: 0.85rem; color: var(--text-muted);
+    text-decoration: line-through; display: block;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .btn-add {
+    padding: 0.6rem 1.4rem;
+    background: transparent;
+    border: 1px solid rgba(212,168,67,0.4);
+    color: var(--gold-200);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: none; transition: all 0.3s;
+  }
+  .btn-add:hover { background: var(--gold-300); color: var(--dark-900); border-color: var(--gold-300); }
+  .btn-detail {
+    display: block; width: 100%;
+    padding: 0.9rem;
+    background: rgba(212,168,67,0.06);
+    border: none; border-top: 1px solid rgba(212,168,67,0.1);
+    color: var(--text-muted);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    cursor: none; transition: all 0.3s;
+    text-align: center;
+    text-decoration: none;
+  }
+  .btn-detail:hover { background: rgba(212,168,67,0.12); color: var(--gold-300); }
+
+  /* ── MODAL PRODUCTO ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 500;
+    background: rgba(8,7,7,0.95); backdrop-filter: blur(8px);
+    overflow-y: auto;
+  }
+  .modal-overlay.active { display: flex; align-items: center; justify-content: center; padding: 2rem; }
+  .modal-box {
+    background: var(--dark-800);
+    border: 1px solid rgba(212,168,67,0.2);
+    max-width: 900px; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+    animation: fadeUp 0.4s ease;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .modal-close {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: none; border: none;
+    color: var(--text-muted); font-size: 1.5rem;
+    cursor: none; z-index: 10; line-height: 1;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--gold-300); }
+  .modal-img {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 7rem; min-height: 360px;
+    background: linear-gradient(135deg, var(--dark-700), var(--dark-600));
+  }
+  .modal-info { padding: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .modal-category { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-300); }
+  .modal-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; line-height: 1.1; }
+  .modal-price-block { display: flex; align-items: baseline; gap: 1rem; }
+  .modal-price { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 600; color: var(--gold-300); }
+  .modal-price-old { font-size: 1rem; color: var(--text-muted); text-decoration: line-through; font-family: 'Cormorant Garamond', serif; }
+  .modal-specs { border: 1px solid rgba(212,168,67,0.12); padding: 1.2rem; }
+  .spec-row { display: flex; justify-content: space-between; padding: 0.4rem 0; font-size: 0.85rem; border-bottom: 1px solid rgba(212,168,67,0.06); }
+  .spec-row:last-child { border: none; }
+  .spec-key { color: var(--text-muted); }
+  .spec-val { color: var(--cream); font-weight: 400; text-align: right; }
+  .modal-desc { font-size: 0.9rem; line-height: 1.8; color: var(--text-muted); }
+  .modal-btns { display: flex; gap: 0.8rem; margin-top: auto; }
+  .modal-btn-buy {
+    flex: 1; padding: 0.9rem;
+    background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+    border: none; color: var(--dark-900);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 600; cursor: none; transition: all 0.3s;
+  }
+  .modal-btn-buy:hover { box-shadow: 0 8px 30px rgba(212,168,67,0.35); transform: translateY(-1px); }
+  .modal-btn-wish {
+    padding: 0.9rem 1.2rem;
+    background: transparent; border: 1px solid rgba(212,168,67,0.3);
+    color: var(--gold-200); font-size: 1.1rem;
+    cursor: none; transition: all 0.3s;
+  }
+  .modal-btn-wish:hover { border-color: var(--gold-300); background: rgba(212,168,67,0.06); }
+
+  /* ── FEATURED / BANNER ── */
+  #destacado {
+    padding: 6rem 4rem;
+    background: var(--dark-900);
+    position: relative; overflow: hidden;
+  }
+  .featured-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .featured-tag {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--gold-300); color: var(--gold-300);
+    font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .featured-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem; font-weight: 300; line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .featured-title strong { font-weight: 600; color: var(--gold-300); }
+  .featured-specs-list { list-style: none; margin-bottom: 2rem; }
+  .featured-specs-list li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(212,168,67,0.1);
+    font-size: 0.88rem; color: var(--text-muted);
+    display: flex; gap: 0.8rem;
+  }
+  .featured-specs-list li::before { content: '◈'; color: var(--gold-300); flex-shrink: 0; }
+  .featured-price-block { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2rem; }
+  .featured-price { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 600; color: var(--gold-300); }
+  .featured-img {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10rem; height: 420px;
+    background: radial-gradient(circle at 50% 50%, var(--dark-600) 0%, var(--dark-800) 70%);
+    position: relative;
+  }
+  .featured-img::before {
+    content: ''; position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(212,168,67,0.04);
+    border: 1px solid rgba(212,168,67,0.08);
+  }
+
+  /* ── SERVICIOS ── */
+  #servicios { padding: 5rem 4rem; background: var(--dark-800); }
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .service-card {
+    padding: 2.5rem 1.8rem;
+    background: var(--dark-900);
+    text-align: center; transition: all 0.4s;
+    border-top: 2px solid transparent;
+  }
+  .service-card:hover { background: var(--dark-700); border-top-color: var(--gold-300); }
+  .service-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600; color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+  .service-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── NEWSLETTER ── */
+  #newsletter {
+    padding: 5rem 4rem; text-align: center;
+    background: linear-gradient(135deg, var(--dark-900) 0%, var(--dark-700) 50%, var(--dark-900) 100%);
+    border-top: 1px solid rgba(212,168,67,0.12);
+    border-bottom: 1px solid rgba(212,168,67,0.12);
+  }
+  .newsletter-form { display: flex; gap: 0; max-width: 480px; margin: 2rem auto 0; }
+  .newsletter-input {
+    flex: 1; padding: 0.9rem 1.2rem;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(212,168,67,0.25);
+    border-right: none; color: var(--cream);
+    font-family: 'Jost', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.3s;
+  }
+  .newsletter-input:focus { border-color: var(--gold-300); }
+  .newsletter-input::placeholder { color: var(--text-muted); }
+  .newsletter-btn {
+    padding: 0.9rem 2rem;
+    background: var(--gold-300); border: none; color: var(--dark-900);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 600; cursor: none; transition: all 0.3s;
+  }
+  .newsletter-btn:hover { background: var(--gold-400); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 4rem;
+    background: var(--dark-900);
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    border-top: 1px solid rgba(212,168,67,0.1);
+  }
+  .footer-brand p {
+    font-size: 0.85rem; color: var(--text-muted); line-height: 1.8;
+    margin-top: 1rem; max-width: 280px;
+  }
+  .footer-col h4 {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold-200); margin-bottom: 1.2rem; font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul li a {
+    font-size: 0.85rem; color: var(--text-muted); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--gold-300); }
+  .footer-bottom {
+    padding: 1.5rem 4rem;
+    border-top: 1px solid rgba(212,168,67,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ── SCROLL TO TOP ── */
+  #scrollTop {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    width: 44px; height: 44px;
+    background: var(--dark-700); border: 1px solid rgba(212,168,67,0.3);
+    color: var(--gold-300); font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: none; transition: all 0.3s; opacity: 0; pointer-events: none;
+    text-decoration: none;
+  }
+  #scrollTop.visible { opacity: 1; pointer-events: all; }
+  #scrollTop:hover { background: var(--gold-300); color: var(--dark-900); }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--dark-700); border: 1px solid rgba(212,168,67,0.3);
+    padding: 0.8rem 2rem; color: var(--cream);
+    font-size: 0.82rem; letter-spacing: 0.08em;
+    opacity: 0; pointer-events: none; z-index: 1000;
+    transition: all 0.3s;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── HIDDEN (filter) ── */
+  .product-card.hidden { display: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 0 1.5rem; }
+    .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; }
+    .hero-bg-text { display: none; }
+    #categorias, #productos, #destacado, #servicios, #newsletter { padding: 4rem 1.5rem; }
+    .cats-grid, .products-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .modal-box { grid-template-columns: 1fr; }
+    .modal-img { min-height: 220px; font-size: 5rem; }
+    .featured-inner { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; padding: 2.5rem 1.5rem; }
+    .footer-bottom { padding: 1rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AURUM <span>TECH</span></a>
+  <ul class="nav-links">
+    <li><a href="#categorias">Categorías</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#destacado">Destacado</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#newsletter">Contacto</a></li>
+  </ul>
+  <a href="#productos" class="nav-cta">Ver Tienda</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">AT</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Tecnología de Élite · Lima, Perú</div>
+    <h1>La Tecnología<br>que <em>Define</em><br>tu Mundo</h1>
+    <p class="hero-desc">Selección curada de dispositivos premium. Cada producto elegido con criterio, cada detalle pensado para quienes exigen lo mejor de la tecnología moderna.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">Explorar Catálogo</a>
+      <a href="#destacado" class="btn-secondary">Producto Destacado</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Productos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5★</div>
+      <div class="stat-label">Calificación</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Despacho</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIAS -->
+<section id="categorias">
+  <div class="section-header">
+    <div class="section-eyebrow">Explorar</div>
+    <h2>Nuestras <em>Categorías</em></h2>
+  </div>
+  <div class="cats-grid">
+    <a href="#productos" class="cat-card" onclick="filterProducts('smartphone')">
+      <div class="cat-icon">📱</div>
+      <div class="cat-name">Smartphones</div>
+      <div class="cat-count">18 modelos</div>
+    </a>
+    <a href="#productos" class="cat-card" onclick="filterProducts('laptop')">
+      <div class="cat-icon">💻</div>
+      <div class="cat-name">Laptops</div>
+      <div class="cat-count">12 modelos</div>
+    </a>
+    <a href="#productos" class="cat-card" onclick="filterProducts('audio')">
+      <div class="cat-icon">🎧</div>
+      <div class="cat-name">Audio</div>
+      <div class="cat-count">24 modelos</div>
+    </a>
+    <a href="#productos" class="cat-card" onclick="filterProducts('wearable')">
+      <div class="cat-icon">⌚</div>
+      <div class="cat-name">Wearables</div>
+      <div class="cat-count">9 modelos</div>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="section-header">
+    <div class="section-eyebrow">Catálogo</div>
+    <h2>Productos <em>Selectos</em></h2>
+    <p class="section-sub">Cada pieza ha sido evaluada por nuestros expertos en tecnología premium.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
+    <button class="filter-btn" onclick="filterProducts('smartphone', this)">Smartphones</button>
+    <button class="filter-btn" onclick="filterProducts('laptop', this)">Laptops</button>
+    <button class="filter-btn" onclick="filterProducts('audio', this)">Audio</button>
+    <button class="filter-btn" onclick="filterProducts('wearable', this)">Wearables</button>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- 1 -->
+    <div class="product-card" data-cat="smartphone">
+      <span class="product-badge">Nuevo</span>
+      <div class="product-img">📱</div>
+      <div class="product-info">
+        <div class="product-category">Smartphone</div>
+        <div class="product-name">Lumis Pro Ultra 15</div>
+        <div class="product-material">
+          <strong>Materiales:</strong> Titanio grado 5 · Vidrio cerámico · Pantalla LTPO OLED 6.9"<br>
+          <strong>Batería:</strong> 5,000 mAh · Carga rápida 80W
+        </div>
+        <div class="product-footer">
+          <div>
+            <span class="product-price-old">S/ 5,499</span>
+            <span class="product-price">S/ 4,899</span>
+          </div>
+          <button class="btn-add" onclick="addToCart('Lumis Pro Ultra 15')">Agregar</button>
+        </div>
+      </div>
+      <button class="btn-detail" onclick="openModal(0)">Ver especificaciones completas →</button>
+    </div>
+
+    <!-- 2 -->
+    <div class="product-card" data-cat="laptop">
+      <span class="product-badge" style="background:var(--dark-400);color:var(--gold-200);">Top Ventas</span>
+      <div class="product-img">💻</div>
+      <div class="product-info">
+        <div class="product-category">Laptop</div>
+        <div class="product-name">AeroBlade X1 Carbon</div>
+        <div class="product-material">
+          <strong>Materiales:</strong> Fibra de carbono · Aluminio aeroespacial · Pantalla OLED 14" 2.8K<br>
+          <strong>Procesador:</strong> Intel Core Ultra 9 · 32GB LPDDR5X
+        </div>
+        <div class="product-footer">
+          <div>
+            <span class="product-price-old">S/ 9,299</span>
+            <span class="product-price">S/ 7,999</span>
+          </div>
+          <button class="btn-add" onclick="addToCart('AeroBlade X1 Carbon')">Agregar</button>
+        </div>
+      </div>
+      <button class="btn-detail" onclick="openModal(1)">Ver especificaciones completas →</button>
+    </div>
+
+    <!-- 3 -->
+    <div class="product-card" data-cat="audio">
+      <div class="product-img">🎧</div>
+      <div class="product-info">
+        <div class="product-category">Audio Premium</div>
+        <div class="product-name">Sonix ANC Elite Pro</div>
+        <div class="product-material">
+          <strong>Materiales:</strong> Aluminio anodizado · Cuero genuino · Drivers 40mm berilio<br>
+          <strong>Autonomía:</strong> 38h · Cancelación activa de ruido -42dB
+        </div>
+        <div class="product-footer">
+          <div>
+            <span class="product-price-old">S/ 1,299</span>
+            <span class="product-price">S/ 1,099</span>
+          </div>
+          <button class="btn-add" onclick="addToCart('Sonix ANC Elite Pro')">Agregar</button>
+        </div>
+      </div>
+      <button class="btn-detail" onclick="openModal(2)">Ver especificaciones completas →</button>
+    </div>
+
+    <!-- 4 -->
+    <div class="product-card" data-cat="wearable">
+      <span class="product-badge">Exclusivo</span>
+      <div class="product-img">⌚</div>
+      <div class="product-info">
+        <div class="product-category">Smartwatch</div>
+        <div class="product-name">Chrono Aurum Series 9</div>
+        <div class="product-material">
+          <strong>Materiales:</strong> Zafiro · Titanio · Cerámica de alta resistencia<br>
+          <strong>Pantalla:</strong> AMOLED Always-On · GPS Dual · ECG avanzado
+        </div>
+        <div class="product-footer">
+          <div>
+            <span class="product-price-old">S/ 2,899</span>
+            <span class="product-price">S/ 2,499</span>
+          </div>
+          <button class="btn-add" onclick="addToCart('Chrono Aurum Series 9')">Agregar</button>
+        </div>
+      </div>
+      <button class="btn-detail" onclick="openModal(3)">Ver especificaciones completas →</button>
+    </div>
+
+    <!-- 5 -->
+    <div class="product-card" data-cat="smartphone">
+      <div class="product-img">📲</div>
+      <div class="product-info">
+        <div class="product-category">Smartphone</div>
+        <div class="product-name">Nexus Fold Z Pro</div>
+        <div class="product-material">
+          <strong>Materiales:</strong> Vidrio plegable UTG · Bisagra de aleación · Pantalla interior 7.6" AMOLED<br>
+          <strong>Cámara:</strong> Triple 200MP · Zoom periscopio 10x
+        </div>
+        <div class="product-footer">
+          <div>
+            <span class="product-price-old">S/ 7,199</span>
+            <span class="product-price">S/ 6,499</span>
+          </div>
+          <button class="btn-add" onclick="addToCart('Nexus Fold Z Pro')">Agregar</button>
+        </div>
+      </div>
+      <button class="btn-detail" onclick="openModal(4)">Ver especificaciones completas →</button>
+    </div>
+
+    <!-- 6 -->
+    <div class="product-card" data-cat="audio">
+      <span class="product-badge" style="background:var(--dark-400);color:var(--gold-200);">Oferta</span>
+      <div class="product-img">🎵</div>
+      <div class="product-info">
+        <div class="product-category">Audio</div>
+        <div class="product-name">VoxPure In-Ear Studio</div>
+        <div class="product-material">
+          <strong>Materiales:</strong> Grafeno · Resina médica biocompatible · Drivers dobles BA+DD<br>
+          <strong>Conectividad:</strong> Bluetooth 5.4 · AptX Lossless · IP68
+        </div>
+        <div class="product-footer">
+          <div>
+            <span class="product-price-old">S/ 899</span>
+            <span class="product-price">S/ 699</span>
+          </div>
+          <button class="btn-add" onclick="addToCart('VoxPure In-Ear Studio')">Agregar</button>
+        </div>
+      </div>
+      <button class="btn-detail" onclick="openModal(5)">Ver especificaciones completas →</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-img" id="modalImg">📱</div>
+    <div class="modal-info">
+      <div class="modal-category" id="modalCat">Smartphone</div>
+      <div class="modal-name" id="modalName">Lumis Pro Ultra 15</div>
+      <div class="modal-price-block">
+        <div class="modal-price" id="modalPrice">S/ 4,899</div>
+        <div class="modal-price-old" id="modalPriceOld">S/ 5,499</div>
+      </div>
+      <p class="modal-desc" id="modalDesc">Descripción del producto.</p>
+      <div class="modal-specs" id="modalSpecs"></div>
+      <div class="modal-btns">
+        <button class="modal-btn-buy" id="modalBuyBtn">Comprar Ahora</button>
+        <button class="modal-btn-wish" title="Lista de deseos" onclick="addToCart(currentProduct)">♡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTO DESTACADO -->
+<section id="destacado">
+  <div class="featured-inner">
+    <div>
+      <div class="featured-tag">Selección del Editor · 2025</div>
+      <div class="featured-title">
+        AeroBlade X1<br><strong>Carbon Edition</strong>
+      </div>
+      <ul class="featured-specs-list">
+        <li>Chasis de fibra de carbono ultrarresistente, solo 980g de peso</li>
+        <li>Pantalla OLED 2.8K 120Hz con cobertura DCI-P3 del 100%</li>
+        <li>Intel Core Ultra 9 + GPU dedicada RTX 4070 Mobile</li>
+        <li>Batería 86Wh con carga Thunderbolt 4 a 140W</li>
+        <li>Garantía extendida de 3 años con soporte en domicilio</li>
+      </ul>
+      <div class="featured-price-block">
+        <div class="featured-price">S/ 7,999</div>
+        <div style="color:var(--text-muted);font-size:0.9rem;font-family:'Cormorant Garamond',serif;text-decoration:line-through;">S/ 9,299</div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="addToCart('AeroBlade X1 Carbon Edition'); openModal(1);">Comprar Ahora</button>
+        <button class="btn-secondary" onclick="openModal(1)">Ver Detalle</button>
+      </div>
+    </div>
+    <div class="featured-img">💻</div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-header">
+    <div class="section-eyebrow">Beneficios</div>
+    <h2>Experiencia <em>Aurum</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🚀</div>
+      <div class="service-name">Envío Express</div>
+      <div class="service-desc">Despacho en 24h a todo Lima. Envío nacional en 72h con rastreo en tiempo real.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔒</div>
+      <div class="service-name">Garantía Premium</div>
+      <div class="service-desc">2 años de garantía oficial con servicio técnico certificado y reemplazo express.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💳</div>
+      <div class="service-name">Financiamiento 0%</div>
+      <div class="service-desc">Paga en 12 cuotas sin intereses con todas las tarjetas del sistema financiero peruano.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <div class="service-name">Asesoría Personal</div>
+      <div class="service-desc">Expertos disponibles para guiarte en tu elección. Chat, llamada o visita presencial.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="section-eyebrow">Newsletter</div>
+  <h2>Sé el Primero en <em>Saber</em></h2>
+  <p class="section-sub">Lanzamientos exclusivos, ofertas doradas y contenido premium directo a tu correo.</p>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="tu@correo.com" id="emailInput">
+    <button class="newsletter-btn" onclick="subscribeNewsletter()">Suscribir</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo">AURUM <span>TECH</span></a>
+    <p>La tienda de tecnología premium del Perú. Curada para quienes valoran la excelencia en cada detalle.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Productos</h4>
+    <ul>
+      <li><a href="#" onclick="filterProducts('smartphone')">Smartphones</a></li>
+      <li><a href="#" onclick="filterProducts('laptop')">Laptops</a></li>
+      <li><a href="#" onclick="filterProducts('audio')">Audio</a></li>
+      <li><a href="#" onclick="filterProducts('wearable')">Wearables</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Empresa</h4>
+    <ul>
+      <li><a href="#">Nosotros</a></li>
+      <li><a href="#">Blog Tech</a></li>
+      <li><a href="#">Trabaja con Nosotros</a></li>
+      <li><a href="#">Prensa</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Soporte</h4>
+    <ul>
+      <li><a href="#">Centro de Ayuda</a></li>
+      <li><a href="#">Devoluciones</a></li>
+      <li><a href="#">Garantías</a></li>
+      <li><a href="#newsletter">Contacto</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 Aurum Tech · Lima, Perú · RUC 20612345678</p>
+  <p style="color:var(--gold-300);">✦ Tecnología de Élite</p>
+</div>
+
+<!-- SCROLL TOP -->
+<a href="#" id="scrollTop">↑</a>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cursor.style.transform = `translate(${e.clientX - 4}px, ${e.clientY - 4}px)`;
+  ring.style.transform = `translate(${e.clientX - 16}px, ${e.clientY - 16}px)`;
+});
+
+// ── PRODUCTS DATA ──
+const products = [
+  {
+    img: '📱', cat: 'Smartphone', name: 'Lumis Pro Ultra 15',
+    price: 'S/ 4,899', old: 'S/ 5,499',
+    desc: 'El flagship definitivo. Diseñado para profesionales que no aceptan compromisos, con la pantalla más brillante del mercado y un sistema de cámaras redefinido por IA.',
+    specs: [
+      ['Pantalla', 'LTPO OLED 6.9" · 2800×1280 · 120Hz'],
+      ['Procesador', 'Apex X3 · 3nm · 8 núcleos'],
+      ['RAM / Storage', '16GB LPDDR5 · 512GB UFS 4.0'],
+      ['Cámara principal', '200MP f/1.5 · OIS · Zoom 10x'],
+      ['Batería', '5,000 mAh · Carga 80W · Inalámbrica 50W'],
+      ['Materiales', 'Titanio grado 5 + Vidrio cerámico'],
+      ['Resistencia', 'IP68 · Certificado MIL-STD-810H'],
+      ['Garantía', '2 años con reemplazo express'],
+    ]
+  },
+  {
+    img: '💻', cat: 'Laptop', name: 'AeroBlade X1 Carbon',
+    price: 'S/ 7,999', old: 'S/ 9,299',
+    desc: 'La laptop ultradelgada más potente jamás fabricada. Fibra de carbono aeroespacial y un rendimiento que desafía a workstations de escritorio.',
+    specs: [
+      ['Pantalla', 'OLED 14" · 2880×1800 · 120Hz · 600 nits'],
+      ['Procesador', 'Intel Core Ultra 9 · 24 núcleos'],
+      ['RAM / Storage', '32GB LPDDR5X · 2TB NVMe PCIe 5.0'],
+      ['GPU', 'NVIDIA RTX 4070 Mobile · 8GB GDDR6'],
+      ['Batería', '86Wh · Carga USB-C 140W'],
+      ['Materiales', 'Fibra de carbono + Aluminio aeroespacial'],
+      ['Peso', '980g · Grosor 11.9mm'],
+      ['Garantía', '3 años con soporte en domicilio'],
+    ]
+  },
+  {
+    img: '🎧', cat: 'Audio Premium', name: 'Sonix ANC Elite Pro',
+    price: 'S/ 1,099', old: 'S/ 1,299',
+    desc: 'Cancelación de ruido de referencia profesional. Drivers de berilio que reproducen frecuencias inaudibles para el ser humano con una fidelidad extraordinaria.',
+    specs: [
+      ['Drivers', '40mm · Membrana de berilio'],
+      ['Respuesta en freq.', '4Hz – 40,000Hz'],
+      ['ANC', '-42dB · Adaptativa con IA'],
+      ['Autonomía', '38h (ANC off) · 28h (ANC on)'],
+      ['Conectividad', 'Bluetooth 5.3 · AptX Adaptive · LDAC'],
+      ['Materiales', 'Aluminio anodizado + Cuero genuito'],
+      ['Plegable', 'Sí · Estuche de viaje incluido'],
+      ['Garantía', '2 años'],
+    ]
+  },
+  {
+    img: '⌚', cat: 'Smartwatch', name: 'Chrono Aurum Series 9',
+    price: 'S/ 2,499', old: 'S/ 2,899',
+    desc: 'El smartwatch que no distingues de un reloj de lujo hasta que salva tu vida. Cerámica y titanio con las funciones de salud más avanzadas del mercado.',
+    specs: [
+      ['Pantalla', 'AMOLED 49mm · Always-On · 2000 nits'],
+      ['Cristal', 'Zafiro anti-reflejos'],
+      ['Carcasa', 'Titanio grado 5 + Cerámica'],
+      ['Salud', 'ECG · SpO2 · Temp. cutánea · EDA'],
+      ['GPS', 'Dual-band L1+L5 · GLONASS · Galileo'],
+      ['Batería', '4 días · Carga inalámbrica 8W'],
+      ['Resistencia', '100m sumergible · MIL-STD-810H'],
+      ['Garantía', '2 años'],
+    ]
+  },
+  {
+    img: '📲', cat: 'Smartphone', name: 'Nexus Fold Z Pro',
+    price: 'S/ 6,499', old: 'S/ 7,199',
+    desc: 'El futuro en tus manos. Pantalla plegable ultra-resistente que convierte tu smartphone en una tablet de 7.6 pulgadas sin sacrificar un ápice de rendimiento.',
+    specs: [
+      ['Pantalla interior', 'AMOLED 7.6" · 2K · 120Hz'],
+      ['Pantalla exterior', 'AMOLED 6.2" · FHD+ · 120Hz'],
+      ['Bisagra', 'Aleación multi-eje · 200,000 ciclos'],
+      ['Procesador', 'Apex X3 · 3nm'],
+      ['RAM / Storage', '12GB · 256GB UFS 4.0'],
+      ['Cámara', '200MP triple · Zoom periscopio 10x'],
+      ['Materiales', 'UTG · Titanio · Kevlar posterior'],
+      ['Garantía', '2 años + seguro de pantalla 1 año'],
+    ]
+  },
+  {
+    img: '🎵', cat: 'Audio', name: 'VoxPure In-Ear Studio',
+    price: 'S/ 699', old: 'S/ 899',
+    desc: 'Earbuds de nivel estudio. Drivers híbridos BA+DD que usan los ingenieros de grabación para monitorear, ahora disponibles para el oyente exigente.',
+    specs: [
+      ['Drivers', 'Híbrido BA + DD · Grafeno'],
+      ['Respuesta en freq.', '10Hz – 40,000Hz'],
+      ['Conectividad', 'Bluetooth 5.4 · AptX Lossless'],
+      ['ANC', '-35dB · Transparencia total'],
+      ['Autonomía', '11h auricluares · 44h con estuche'],
+      ['Materiales', 'Resina médica + Aluminio'],
+      ['Resistencia', 'IP68'],
+      ['Garantía', '2 años'],
+    ]
+  }
+];
+
+let currentProduct = '';
+
+// ── MODAL ──
+function openModal(i) {
+  const p = products[i];
+  document.getElementById('modalImg').textContent = p.img;
+  document.getElementById('modalCat').textContent = p.cat;
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalPrice').textContent = p.price;
+  document.getElementById('modalPriceOld').textContent = p.old;
+  document.getElementById('modalDesc').textContent = p.desc;
+  currentProduct = p.name;
+  const specs = document.getElementById('modalSpecs');
+  specs.innerHTML = p.specs.map(([k,v]) =>
+    `<div class="spec-row"><span class="spec-key">${k}</span><span class="spec-val">${v}</span></div>`
+  ).join('');
+  document.getElementById('modalBuyBtn').onclick = () => { addToCart(p.name); closeModal(); };
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal')) closeModal();
+});
+
+// ── FILTER ──
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.product-card').forEach(c => {
+    c.classList.toggle('hidden', cat !== 'todos' && c.dataset.cat !== cat);
+  });
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (cat !== 'todos') document.getElementById('productos').scrollIntoView({behavior:'smooth'});
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function addToCart(name) {
+  showToast('✦ ' + name + ' añadido al carrito');
+}
+
+// ── NEWSLETTER ──
+function subscribeNewsletter() {
+  const v = document.getElementById('emailInput').value;
+  if (!v || !v.includes('@')) { showToast('Por favor ingresa un correo válido'); return; }
+  showToast('✦ Suscripción confirmada · Bienvenido a Aurum Tech');
+  document.getElementById('emailInput').value = '';
+}
+
+// ── SCROLL TOP ──
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
+});
+
+// ── KEYBOARD ESC ──
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
